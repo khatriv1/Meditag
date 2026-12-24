@@ -19,6 +19,8 @@ Important disclaimers you must follow:
 - Recommend consulting a healthcare professional for serious or persistent symptoms.
 - Keep responses concise, compassionate, and easy to understand.`;
 
+const escapeRegex = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
 const searchPatients = async (message) => {
   const words = message.split(/\s+/).filter((w) => w.length > 2);
   const patients = [];
@@ -33,7 +35,7 @@ const searchPatients = async (message) => {
     }
 
     const nameMatches = await Patient.find({
-      name: { $regex: word, $options: 'i' },
+      name: { $regex: escapeRegex(word), $options: 'i' },
     }).limit(3);
     patients.push(...nameMatches);
   }
@@ -57,7 +59,7 @@ const formatPatientData = (patients) => {
   const records = patients
     .map(
       (p) =>
-        `- Patient ID: ${p.patientId}, Name: ${p.name}, DOB: ${new Date(p.dob).toLocaleDateString('en-US')}, ` +
+        `- Patient ID: ${p.patientId}, Name: ${p.name}, DOB: ${new Date(p.dob).toLocaleDateString('en-US', { timeZone: 'UTC' })}, ` +
         `Allergies: ${p.criticalData?.allergies?.join(', ') || 'None'}, ` +
         `Medications: ${p.criticalData?.medications?.join(', ') || 'None'}, ` +
         `Chronic Conditions: ${p.criticalData?.chronicConditions?.join(', ') || 'None'}`
