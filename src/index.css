@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: "Inter", Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+@layer components {
+  .btn {
+    @apply bg-accent text-white px-4 py-2 rounded-md shadow hover:bg-blue-700 transition-colors;
+  }
+}
