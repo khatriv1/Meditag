@@ -33,6 +33,7 @@ const PatientView = ({ patientId, onBack }) => {
       year: "numeric",
       month: "long",
       day: "numeric",
+      timeZone: "UTC",
     });
 
   const renderList = (items) => {

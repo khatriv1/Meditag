@@ -219,7 +219,7 @@ const PatientForm = ({ prefill }) => {
               <h4 className="font-bold text-gray-800 mb-2">Saved Record</h4>
               <div className="space-y-1 text-sm">
                 <p><span className="font-medium text-gray-600">Name:</span> {savedPatient.name}</p>
-                <p><span className="font-medium text-gray-600">DOB:</span> {new Date(savedPatient.dob).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</p>
+                <p><span className="font-medium text-gray-600">DOB:</span> {new Date(savedPatient.dob).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}</p>
                 <p><span className="font-medium text-gray-600">Allergies:</span> {savedPatient.criticalData?.allergies?.join(", ") || "None"}</p>
                 <p><span className="font-medium text-gray-600">Medications:</span> {savedPatient.criticalData?.medications?.join(", ") || "None"}</p>
                 <p><span className="font-medium text-gray-600">Chronic Conditions:</span> {savedPatient.criticalData?.chronicConditions?.join(", ") || "None"}</p>
