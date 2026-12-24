@@ -2,6 +2,22 @@
 
 A full-stack medical records management application that uses **QR codes** for instant patient data retrieval and an **AI-powered chatbot** for health guidance.
 
+## Screenshots
+
+The screenshots use made-up sample data.
+
+**Patient form and QR code**
+
+![Patient form with the generated QR code](docs/screenshots/patient-form-and-qr-code.png)
+
+**Patient record opened from the QR code**
+
+![Patient record page](docs/screenshots/patient-record.png)
+
+**AI chat**
+
+![AI chat tab](docs/screenshots/ai-chat.png)
+
 ## Features
 
 ### Patient Records & QR Codes
