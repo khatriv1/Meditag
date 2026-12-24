@@ -6,6 +6,11 @@ const connectDB = async () => {
     console.log('MongoDB Connected...');
 
     const db = mongoose.connection.db;
+
+    // A new database has no patients collection yet, so there is no old index to remove.
+    const collections = await db.listCollections({ name: 'patients' }).toArray();
+    if (collections.length === 0) return;
+
     const indexes = await db.collection('patients').indexes();
     const hasOldIndex = indexes.some((idx) => idx.name === 'qrCodeId_1');
     if (hasOldIndex) {
@@ -19,5 +24,3 @@ const connectDB = async () => {
 };
 
 module.exports = connectDB;
-
-
