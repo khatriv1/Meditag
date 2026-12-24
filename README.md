@@ -1,6 +1,8 @@
 # MedSnap
 
-A full-stack medical records management application that uses **QR codes** for instant patient data retrieval and an **AI-powered chatbot** for health guidance.
+A full-stack medical records app that uses **QR codes** to open a patient record and an **AI chatbot** for health questions.
+
+MedSnap is a demo. It has no login, so use made-up data only.
 
 ## Screenshots
 
@@ -23,14 +25,14 @@ The screenshots use made-up sample data.
 ### Patient Records & QR Codes
 - Create patient profiles with name, date of birth, allergies, medications, and chronic conditions
 - Each patient gets a unique human-readable ID (e.g. `VEDANT-48210`)
-- A QR code is generated for every patient — scan it to instantly retrieve their full medical record
+- A QR code is generated for every patient. Scan it to open the full record
 - QR codes encode a shareable URL that works on any device on the same network
 
 ### AI Medical Chatbot
 - Chat with an AI assistant powered by OpenAI (GPT-3.5 Turbo)
 - Ask about symptoms, medications, or general health questions
 - The chatbot can look up patient records from the database by name or patient ID
-- Includes medical disclaimers — always recommends consulting a professional
+- Reminds the user to consult a professional
 
 ### Voice Input
 - Speech-to-text using the Web Speech API
@@ -56,8 +58,9 @@ The screenshots use made-up sample data.
 ## Project Structure
 
 ```
-MedSnap/
-├── public/                     # Static HTML entry point
+Meditag/
+├── docs/screenshots/           # Screenshots shown above
+├── public/                     # HTML page and favicon
 ├── src/
 │   ├── config.js               # Dynamic API/app URL config
 │   ├── App.js                  # Main app with tabbed navigation
@@ -78,7 +81,7 @@ MedSnap/
 │   ├── models/
 │   │   └── Patient.js          # Patient schema with auto-generated IDs
 │   ├── routes/
-│   │   ├── patientRoutes.js    # CRUD endpoints for patients
+│   │   ├── patientRoutes.js    # Create and look up patients
 │   │   └── chatRoutes.js       # AI chat endpoint with DB integration
 │   ├── .env.example            # Environment variable template
 │   └── package.json            # Backend dependencies
@@ -94,7 +97,7 @@ MedSnap/
 
 - **Node.js** 18+ ([download](https://nodejs.org/))
 - **MongoDB Atlas** account ([sign up free](https://cloud.mongodb.com/))
-- **OpenAI API key** ([get one](https://platform.openai.com/api-keys)) — optional, only needed for the AI chatbot
+- **OpenAI API key** ([get one](https://platform.openai.com/api-keys)), optional, only needed for the AI chatbot
 
 ### 1. Clone the repository
 
@@ -132,6 +135,8 @@ NODE_ENV=development
 OPENAI_API_KEY=<your OpenAI API key>
 ```
 
+Optional: `cp .env.example .env` turns off the source map warnings from the QR scanner package.
+
 Get your MongoDB connection string from [cloud.mongodb.com](https://cloud.mongodb.com/) and your OpenAI key from [platform.openai.com/api-keys](https://platform.openai.com/api-keys).
 
 ### 4. Run the application
@@ -139,13 +144,13 @@ Get your MongoDB connection string from [cloud.mongodb.com](https://cloud.mongod
 Open **two terminal windows**:
 
 ```bash
-# Terminal 1 — Backend
+# Terminal 1: Backend
 cd backend
 npm start
 ```
 
 ```bash
-# Terminal 2 — Frontend
+# Terminal 2: Frontend
 npm start
 ```
 
@@ -175,10 +180,10 @@ Then open `http://YOUR_IP:3000` on your phone (same WiFi network).
 
 ## How It Works
 
-1. **Register a patient** — Fill out the form with their medical data and save
-2. **Get their QR code** — A unique QR code is generated containing a URL with the patient's ID
-3. **Scan to retrieve** — Any device can scan the QR code to view the patient's medical record
-4. **AI assistance** — Ask the chatbot about symptoms or patient-specific health questions
+1. **Register a patient**: Fill out the form with their medical data and save
+2. **Get their QR code**: A unique QR code is generated containing a URL with the patient's ID
+3. **Scan to retrieve**: Any device on the same network can scan the QR code to view the patient's medical record
+4. **AI assistance**: Ask the chatbot about symptoms or patient-specific health questions
 
 ## License
 
